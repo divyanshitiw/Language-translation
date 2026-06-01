@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translator</title>
+</head>
+<body>
+    <h1>Translate Text</h1>
+    <form method="post">
+        <textarea name="text" rows="4" cols="50" placeholder="Enter text here..."></textarea><br><br>
+        <select name="language">
+            {% for name, code in languages.items() %}
+            <option value="{{ code }}">{{ name }}</option>
+            {% endfor %}
+        </select><br><br>
+        <button type="submit">Translate</button>
+    </form>
+    {% if translation %}
+    <h3>Translation:</h3>
+    <p>{{ translation }}</p>
+    {% endif %}
+</body>
+</html>
